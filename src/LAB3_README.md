@@ -85,16 +85,28 @@ end-effector and the target. Arrival tolerance is 15 mm.
 
 ## Gripper (simulation)
 We added two prismatic fingers (finger_left_joint, finger_right_joint) on
-the end_effector in the URDF, each moving 0 to 15 mm. A separate
+the end_effector in the URDF, each moving 0 to 25 mm. A separate
 JointTrajectoryController named gripper_controller drives them, so
 arm_controller and the hardware bridge are unchanged.
 
-- status 1 (gripping): fingers are commanded to 0.015 m (closed)
+- status 1 (gripping): fingers are commanded to 0.025 m (closed)
 - status 3 (dropping): fingers are commanded to 0.0 m (open)
 
 The command is published on /gripper_controller/joint_trajectory and the
 server waits 1.5 s for the fingers to move. The physical arm has no gripper
 servo, so this part is visible in Gazebo only.
+
+## Build (required after cloning)
+```bash
+cd <repo root>
+colcon build
+source install/setup.bash
+```
+Always build and source in every new terminal before running. The gripper
+fingers (red) and gripper_controller only exist after building the updated
+arm_description package. Close any old Gazebo window first
+(`pkill -9 -f gz-sim`), otherwise the new world will fail to start.
+Use `ros2 launch arm_description gazebo.launch.py` (not bringup).
 
 ## How to run
 ```bash

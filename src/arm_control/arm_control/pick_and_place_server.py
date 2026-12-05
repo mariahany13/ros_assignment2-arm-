@@ -95,7 +95,7 @@ class PickAndPlaceServer(Node):
 
     def gripper(self, goal_handle, status, text):
         self.get_logger().info(text)
-        pos = 0.015 if status == 1 else 0.0
+        pos = 0.025 if status == 1 else 0.0
         point = JointTrajectoryPoint()
         point.positions = [pos, pos]
         point.time_from_start = Duration(sec=1)
