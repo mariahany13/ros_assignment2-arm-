@@ -23,6 +23,7 @@ setup(
             'arm_publisher = arm_control.arm_publisher:main',
             'hardware_bridge = arm_control.hardware_bridge:main',
             'arm_gui = arm_control.arm_gui:main',
+            'pick_and_place_server = arm_control.pick_and_place_server:main',
         ],
     },
 )
