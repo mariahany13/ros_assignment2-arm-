@@ -52,6 +52,8 @@ class PickAndPlaceServer(Node):
 
         self.pub = self.create_publisher(
             JointTrajectory, '/arm_controller/joint_trajectory', 10)
+        self.gripper_pub = self.create_publisher(
+            JointTrajectory, '/gripper_controller/joint_trajectory', 10)
         self.create_subscription(
             JointState, '/joint_states', self.joint_cb, 10,
             callback_group=self.cb_group)
@@ -93,6 +95,14 @@ class PickAndPlaceServer(Node):
 
     def gripper(self, goal_handle, status, text):
         self.get_logger().info(text)
+        pos = 0.015 if status == 1 else 0.0
+        point = JointTrajectoryPoint()
+        point.positions = [pos, pos]
+        point.time_from_start = Duration(sec=1)
+        msg = JointTrajectory()
+        msg.joint_names = ['finger_left_joint', 'finger_right_joint']
+        msg.points = [point]
+        self.gripper_pub.publish(msg)
         fb = PickAndPlace.Feedback()
         fb.status = status
         fb.distance = 0

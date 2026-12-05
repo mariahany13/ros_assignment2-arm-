@@ -58,6 +58,14 @@ def generate_launch_description():
         output='screen',
     )
 
+    gripper_controller = Node(
+        package='controller_manager',
+        executable='spawner',
+        arguments=['gripper_controller', '--param-file',
+                   controllers_yaml],
+        output='screen',
+    )
+
     # Order: spawn robot -> joint_state_broadcaster -> arm_controller
     start_jsb = RegisterEventHandler(
         OnProcessExit(target_action=spawn, on_exit=[joint_state_broadcaster]))
@@ -65,5 +73,9 @@ def generate_launch_description():
         OnProcessExit(target_action=joint_state_broadcaster,
                       on_exit=[arm_controller]))
 
+    start_gripper = RegisterEventHandler(
+        OnProcessExit(target_action=arm_controller,
+                      on_exit=[gripper_controller]))
+
     return LaunchDescription([
-        gz_sim, robot_state_publisher, spawn, bridge, start_jsb, start_arm])
+        gz_sim, robot_state_publisher, spawn, bridge, start_jsb, start_arm, start_gripper])

@@ -146,6 +146,54 @@
                izz="1.33e-5"/>
     </inertial>
   </link>
+  <link name="finger_left">
+    <visual>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <geometry><box size="0.01 0.01 0.05"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <geometry><box size="0.01 0.01 0.05"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="2.2e-6" ixy="0" ixz="0" iyy="2.2e-6" iyz="0" izz="2.0e-7"/>
+    </inertial>
+  </link>
+
+  <link name="finger_right">
+    <visual>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <geometry><box size="0.01 0.01 0.05"/></geometry>
+    </visual>
+    <collision>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <geometry><box size="0.01 0.01 0.05"/></geometry>
+    </collision>
+    <inertial>
+      <origin xyz="0 0 0.025" rpy="0 0 0"/>
+      <mass value="0.01"/>
+      <inertia ixx="2.2e-6" ixy="0" ixz="0" iyy="2.2e-6" iyz="0" izz="2.0e-7"/>
+    </inertial>
+  </link>
+
+  <joint name="finger_left_joint" type="prismatic">
+    <parent link="end_effector"/>
+    <child link="finger_left"/>
+    <origin xyz="0 0.03 0.06" rpy="0 0 0"/>
+    <axis xyz="0 -1 0"/>
+    <limit lower="0.0" upper="0.015" effort="5.0" velocity="0.1"/>
+  </joint>
+
+  <joint name="finger_right_joint" type="prismatic">
+    <parent link="end_effector"/>
+    <child link="finger_right"/>
+    <origin xyz="0 -0.03 0.06" rpy="0 0 0"/>
+    <axis xyz="0 1 0"/>
+    <limit lower="0.0" upper="0.015" effort="5.0" velocity="0.1"/>
+  </joint>
+
   <ros2_control name="GazeboSimSystem" type="system">
     <hardware>
       <plugin>gz_ros2_control/GazeboSimSystem</plugin>
@@ -166,6 +214,16 @@
       <state_interface name="velocity"/>
     </joint>
     <joint name="joint4">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+      <joint name="finger_left_joint">
+      <command_interface name="position"/>
+      <state_interface name="position"/>
+      <state_interface name="velocity"/>
+    </joint>
+    <joint name="finger_right_joint">
       <command_interface name="position"/>
       <state_interface name="position"/>
       <state_interface name="velocity"/>

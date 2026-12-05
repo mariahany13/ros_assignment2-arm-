@@ -77,11 +77,24 @@ Feedback distance is the FK distance (mm) between the current
 end-effector and the target. Arrival tolerance is 15 mm.
 
 ## Limitations
-- Our arm has no gripper servo, so gripper open/close is simulated
-  (a log message and a short wait).
+- Our arm has no physical gripper servo, so the gripper exists in
+  simulation only (see the Gripper section).
 - Only joint1 and joint2 are wired to real servos (Arduino Uno, pins 9
   and 10); joint3 and joint4 move in Gazebo only.
 - Orientation in the goal pose is ignored.
+
+## Gripper (simulation)
+We added two prismatic fingers (finger_left_joint, finger_right_joint) on
+the end_effector in the URDF, each moving 0 to 15 mm. A separate
+JointTrajectoryController named gripper_controller drives them, so
+arm_controller and the hardware bridge are unchanged.
+
+- status 1 (gripping): fingers are commanded to 0.015 m (closed)
+- status 3 (dropping): fingers are commanded to 0.0 m (open)
+
+The command is published on /gripper_controller/joint_trajectory and the
+server waits 1.5 s for the fingers to move. The physical arm has no gripper
+servo, so this part is visible in Gazebo only.
 
 ## How to run
 ```bash
