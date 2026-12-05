@@ -29,6 +29,27 @@ the vertical Z axis.
 joint4 only tilts the end-effector, so it does not change the tip position.
 Check: all joints = 0 gives (0, 0, 0.44), the arm pointing straight up.
 
+## DH parameters (Craig convention, as in the assignment PDF)
+Frame i is fixed to link i. Joint 1 rotates about Z; joints 2, 3 and 4
+rotate about the horizontal Y axis, so frame 2 is twisted by -90 degrees.
+Frame 1 is placed at joint2 height (0.08 + 0.12 = 0.20 m) because the
+axes of joint1 and joint2 intersect there.
+
+| i | a(i-1) | alpha(i-1) | d(i) | theta(i) |
+|---|--------|------------|------|----------|
+| 1 | 0 | 0 | 0.20 | q1 |
+| 2 | 0 | -90 deg | 0 | q2 - 90 deg |
+| 3 | 0.15 | 0 | 0 | q3 |
+| 4 | 0.09 | 0 | 0 | q4 |
+
+The -90 deg offset in theta2 is because at q2 = 0 the link points straight
+up, while the x axis of frame 2 starts pointing horizontally.
+
+Each transform is T(i-1,i) = Rx(alpha) * Tx(a) * Rz(theta) * Tz(d), and
+T_total = T01 * T12 * T23 * T34.
+Multiplying these gives the same planar formulas as the section above.
+Check: all q = 0 gives (0, 0, 0.44).
+
 ## Inverse Kinematics (geometric)
 1. q1 = atan2(y, x)
 2. r = sqrt(x^2 + y^2), zz = z - H
